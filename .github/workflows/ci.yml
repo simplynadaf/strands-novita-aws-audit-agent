@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks (full history)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git . --config .gitleaks.toml --redact --no-banner -v
+          rm -f gitleaks
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python compiles
+        run: python -m compileall -q auditor *.py docs/render.py
+
+      - name: Shell scripts parse
+        run: for f in scripts/*.sh; do bash -n "$f" && echo "ok $f"; done
+
+      - name: ShellCheck
+        run: shellcheck -S error scripts/*.sh
+
+      - name: JSON files are valid
+        run: for f in results/*.json eval/*.json; do jq empty "$f" && echo "ok $f"; done
+
+      - name: No secrets, Novita keys or account IDs committed
+        run: |
+          if grep -rnIE 'AKIA[0-9A-Z]{16}|aws_secret_access_key|sk_[A-Za-z0-9_-]{30,}' --exclude-dir=.git --exclude-dir=.github .; then
+            echo "Possible secret found"; exit 1; fi
+          if grep -rnIE 'arn:aws:(iam|sts)::[0-9]{12}:' --exclude-dir=.git --exclude-dir=.github .; then
+            echo "Account specific ARN found"; exit 1; fi
+          echo "clean"
+
+      - name: README images exist
+        run: |
+          missing=0
+          for p in $(grep -oE 'images/[A-Za-z0-9_./-]+\.png' README.md | sort -u); do
+            [ -f "$p" ] || { echo "missing $p"; missing=1; }
+          done
+          exit $missing
+
+      - name: No IPs, emails or home paths
+        run: |
+          # allowed: 0.0.0.0/0 (deny all rule) and 203.0.113.x (RFC 5737 documentation range)
+          if grep -rnIE '([0-9]{1,3}\.){3}[0-9]{1,3}|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.(com|net|org|io|in)\b|/home/[a-z]' \
+               --exclude-dir=.git --exclude-dir=.github . | grep -vE '0\.0\.0\.0/0|203\.0\.113\.|python-version|v8\.28\.0'; then
+            echo "Possible personal data"; exit 1; fi
+          echo "clean"
+
+      - name: No stray files (every image is used)
+        run: |
+          bad=0
+          for f in $(git ls-files 'images/*.png' 'images/**/*.png'); do
+            grep -q "$f" README.md || { echo "unused $f"; bad=1; }
+          done
+          exit $bad

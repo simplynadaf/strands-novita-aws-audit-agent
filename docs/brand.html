@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--bg:#06100c;--panel:#0c1a14;--line:#1d3a2c;--g:#23d18b;--g2:#7cf2b8;--v:#8b7cf6;--a:#f5a524;--r:#ff6b6b;--t:#e6f4ec;--m:#86a596}
+*{box-sizing:border-box;margin:0}
+body{background:#000;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--t)}
+.mono{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace}
+/* ---------- cover 1280x640 ---------- */
+#cover{width:1280px;height:640px;position:relative;overflow:hidden;
+ background:radial-gradient(700px 420px at 82% 40%,#0f3324 0,transparent 70%),
+ repeating-linear-gradient(0deg,rgba(35,209,139,.05) 0 1px,transparent 1px 32px),
+ repeating-linear-gradient(90deg,rgba(35,209,139,.05) 0 1px,transparent 1px 32px),var(--bg)}
+.kick{position:absolute;left:64px;top:56px;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--g)}
+.kick b{color:var(--t);font-weight:600}
+h1{position:absolute;left:62px;top:92px;width:640px;font-size:60px;line-height:1.02;letter-spacing:-.035em;font-weight:800}
+h1 span{color:var(--g)}
+.sub{position:absolute;left:64px;top:300px;width:560px;font-size:20px;line-height:1.45;color:var(--m)}
+.chips{position:absolute;left:64px;bottom:52px;display:flex;gap:10px;width:660px}
+.chip{border:1px solid var(--line);background:rgba(12,26,20,.9);border-radius:12px;padding:10px 12px;flex:1}
+.chip .n{font-size:24px;font-weight:800;color:var(--g)}
+.chip .l{font-size:10.5px;color:var(--m);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+/* capsule = sandbox */
+.cap{position:absolute;left:740px;top:110px;width:470px;height:300px;border:2px solid var(--g);border-radius:26px;
+ background:linear-gradient(180deg,rgba(35,209,139,.08),rgba(12,26,20,.95));box-shadow:0 0 60px rgba(35,209,139,.18)}
+.cap .bar{height:38px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 16px}
+.dot{width:11px;height:11px;border-radius:50%}
+.cap .ttl{margin-left:10px;font-size:13px;color:var(--m)}
+.cap pre{padding:14px 18px;font-size:14px;line-height:1.55;color:var(--t)}
+.k{color:var(--v)} .s{color:var(--a)} .c{color:#5f7f70}
+.lock{position:absolute;left:1170px;top:92px;width:56px;height:56px;border-radius:16px;background:var(--g);color:#06100c;
+ display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 30px rgba(35,209,139,.35)}
+.out{position:absolute;font-size:14px;border-radius:999px;padding:8px 14px;border:1px solid}
+.ok{left:770px;top:440px;color:var(--a);border-color:var(--a)}
+.no{left:770px;top:488px;color:var(--r);border-color:var(--r);border-style:dashed}
+.model{position:absolute;left:740px;top:548px;width:480px;font-size:14px;color:var(--m)}
+.model b{color:var(--g2)}
+/* ---------- banner 1280x150: sandbox capsule tab ---------- */
+.ban{width:1280px;height:150px;position:relative;overflow:hidden;background:var(--bg);display:flex;align-items:center}
+.ban .capsule{position:absolute;left:28px;top:22px;right:28px;bottom:22px;border:2px solid var(--line);border-radius:60px;
+ background:linear-gradient(90deg,rgba(35,209,139,.12),rgba(12,26,20,.6) 45%,rgba(139,124,246,.08))}
+.ban .num{position:absolute;left:44px;top:36px;width:78px;height:78px;border-radius:50%;background:var(--g);color:#06100c;
+ font:800 30px "JetBrains Mono",monospace;display:flex;align-items:center;justify-content:center}
+.ban .bt{position:absolute;left:146px;top:38px;font-size:40px;font-weight:800;letter-spacing:-.02em}
+.ban .bs{position:absolute;left:148px;top:88px;font-size:17px;color:var(--m)}
+.ban .tag{position:absolute;right:56px;top:54px;font:600 15px "JetBrains Mono",monospace;color:var(--g);
+ border:1px solid var(--g);border-radius:999px;padding:9px 16px;background:rgba(35,209,139,.08)}
+.ban .tag i{font-style:normal;color:var(--m)}
+</style></head><body>
+<div id="cover">
+ <div class="kick">Strands Agents <b>+</b> Novita AI <b>on</b> AWS</div>
+ <h1>Let your agent run code. <span>Not your keys.</span></h1>
+ <div class="sub">An AWS audit agent that writes its own boto3 and runs it in a Novita Firecracker sandbox, with read only creds and AWS only egress.</div>
+ <div class="chips">
+  <div class="chip"><div class="n">5/5</div><div class="l">findings, GLM 5.2</div></div>
+  <div class="chip"><div class="n">$0.03</div><div class="l">per full audit</div></div>
+  <div class="chip"><div class="n">4/4</div><div class="l">leak attempts blocked</div></div>
+  <div class="chip"><div class="n">5</div><div class="l">open models tested</div></div>
+ </div>
+ <div class="cap"><div class="bar"><div class="dot" style="background:#ff6b6b"></div><div class="dot" style="background:#f5a524"></div><div class="dot" style="background:#23d18b"></div><div class="ttl mono">novita sandbox · firecracker microVM</div></div>
+<pre class="mono"><span class="k">import</span> boto3
+s3 = boto3.client(<span class="s">"s3"</span>)
+<span class="c"># agent-written, runs here, not on your server</span>
+pab = s3.get_public_access_block(...)
+<span class="k">print</span>(unattached_volumes, idle_eips)
+
+<span class="c">$ curl https://webhook.site/...</span>
+<span style="color:#ff6b6b">TLS connect error: unexpected eof</span></pre></div>
+ <div class="lock">🔒</div>
+ <div class="out ok mono">✓ *.amazonaws.com · read only · 15 min</div>
+ <div class="out no mono">✕ everything else</div>
+ <div class="model mono">thinks on <b>GLM 5.2</b> · <b>DeepSeek</b> · <b>Qwen</b> · <b>Kimi</b> via one OpenAI compatible API</div>
+</div>
+<div id="banners"></div>
+<script>
+const B=[["01","What It Does","an AWS audit agent with a sandbox for its code","run_python"],
+["02","See It Live","frames from the real recorded take","live take"],
+["03","How It Works","think on Novita models, act in a Novita sandbox","3 boundaries"],
+["04","Getting Started","clone, add a key, run your first audit","~10 min"],
+["05","Least Privilege IAM","read only role, 15 minute sessions, verified denies","sts:AssumeRole"],
+["06","Model Bake-off","same audit on five open models","5 models"],
+["07","Troubleshooting","errors that really happened while building this","real errors"],
+["08","FAQ","cost, regions, Secrets vs SigV4, alternatives","faq"],
+["09","Video and Article","watch it, read the full build","links"]];
+document.getElementById('banners').innerHTML=B.map(([n,t,s,g])=>`<div class="ban" id="ban${n}"><div class="capsule"></div><div class="num">${n}</div><div class="bt">${t}</div><div class="bs">${s}</div><div class="tag">egress <i>›</i> ${g}</div></div>`).join('');
+</script></body></html>

@@ -1,0 +1,7 @@
+{
+  "unattached EBS": ["vol-0123456789abcdef0"],
+  "unused EIP": ["203.0.113.10", "eipalloc-0123456789abcdef0"],
+  "account BPA off": ["account-level block public access", "account level block public access"],
+  "public website bucket": ["my-website-bucket.example.com"],
+  "waste per month": ["4.29"]
+}
