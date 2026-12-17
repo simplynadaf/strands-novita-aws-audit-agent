@@ -1,7 +1,12 @@
 """What did this project cost on Novita? Sums the bill list for LLM and sandbox usage.
 
-  python novita_spend.py --since 2026-12-16
+  python tools/novita_spend.py --since 2026-12-16
 """
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, so `auditor` imports work from anywhere
+
 import argparse
 import datetime as dt
 import time

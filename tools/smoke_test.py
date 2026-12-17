@@ -1,5 +1,8 @@
 """Step-by-step checks: model API, template, sandbox, egress block, AWS creds."""
-import sys
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, so `auditor` imports work from anywhere
 
 from openai import OpenAI
 

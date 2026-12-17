@@ -1,11 +1,12 @@
-"""Print the saved bake-off results (results/bakeoff.json) as a table, averaged per model."""
+"""Print the saved bake-off results (eval/results/bakeoff.json) as a table, averaged per model."""
 import json
+from pathlib import Path
 from collections import defaultdict
 
 from rich.console import Console
 from rich.table import Table
 
-rows = json.load(open("results/bakeoff.json"))
+rows = json.load(open(Path(__file__).resolve().parent / "results/bakeoff.json"))
 by = defaultdict(list)
 for r in rows:
     by[r["model"]].append(r)

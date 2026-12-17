@@ -5,7 +5,6 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")  # repo-root .env
-load_dotenv(Path(__file__).resolve().parents[2] / ".env")  # fallback: parent folder
 
 NOVITA_API_KEY = os.environ.get("NOVITA_API_KEY", "")
 NOVITA_BASE_URL = os.environ.get("NOVITA_BASE_URL", "https://api.novita.ai/openai")
