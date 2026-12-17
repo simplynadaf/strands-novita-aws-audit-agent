@@ -20,6 +20,7 @@ jobs:
         run: |
           curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar xz gitleaks
           ./gitleaks git . --config .gitleaks.toml --redact --no-banner -v
+          rm -f gitleaks
 
       - uses: actions/setup-python@v5
         with:
@@ -39,9 +40,9 @@ jobs:
 
       - name: No secrets, Novita keys or account IDs committed
         run: |
-          if grep -rnE 'AKIA[0-9A-Z]{16}|aws_secret_access_key|sk_[A-Za-z0-9_-]{30,}' --exclude-dir=.git --exclude-dir=.github .; then
+          if grep -rnIE 'AKIA[0-9A-Z]{16}|aws_secret_access_key|sk_[A-Za-z0-9_-]{30,}' --exclude-dir=.git --exclude-dir=.github .; then
             echo "Possible secret found"; exit 1; fi
-          if grep -rnE 'arn:aws:(iam|sts)::[0-9]{12}:' --exclude-dir=.git --exclude-dir=.github .; then
+          if grep -rnIE 'arn:aws:(iam|sts)::[0-9]{12}:' --exclude-dir=.git --exclude-dir=.github .; then
             echo "Account specific ARN found"; exit 1; fi
           echo "clean"
 
