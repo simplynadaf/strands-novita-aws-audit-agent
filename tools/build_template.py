@@ -1,4 +1,9 @@
 """Build the sandbox template once: Python 3.12 + boto3. No Docker needed."""
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, so `auditor` imports work from anywhere
+
 from novita_sandbox import Template
 
 from auditor import config

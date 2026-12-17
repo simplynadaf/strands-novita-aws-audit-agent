@@ -1,7 +1,13 @@
 """Same audit, five open models on Novita. Scores what each one actually found.
 
-  python bakeoff.py --runs 1
+  python eval/bakeoff.py --runs 1
 """
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))  # repo root, so `auditor` imports work from anywhere
+
 import argparse
 import json
 import logging
@@ -29,7 +35,7 @@ TASK = ("Audit my AWS account in us-east-1. Which S3 buckets could be public (al
         "Elastic IPs are allocated but unused? What does the waste cost per month?")
 # Ground truth for YOUR account: eval/expected.json (copy eval/expected.example.json).
 # Each check passes when the report contains any of its strings (case-insensitive).
-EXPECTED = json.load(open("eval/expected.json"))
+EXPECTED = json.load(open(HERE / "expected.json"))
 CHECKS = {name: (lambda needles: lambda r: any(n.lower() in r.lower() for n in needles))(v)
           for name, v in EXPECTED.items()}
 
@@ -63,13 +69,13 @@ for model in a.models:
         rows.append(row)
         print(json.dumps({k: row[k] for k in ("model", "score", "seconds", "tool_runs", "llm_usd", "error")}), flush=True)
         os.makedirs("results", exist_ok=True)
-        with open(f"results/{model.replace('/', '_')}_run{run + 1}.md", "w") as f:
+        with open(HERE / "results" / f"{model.replace('/', '_')}_run{run + 1}.md", "w") as f:
             f.write(report)
 
 if os.path.exists("results/bakeoff.json") and a.models != MODELS:  # merge a partial re-run
-    keep = [r for r in json.load(open("results/bakeoff.json")) if r["model"] not in a.models]
+    keep = [r for r in json.load(open(HERE / "results/bakeoff.json")) if r["model"] not in a.models]
     rows = keep + rows
-json.dump(rows, open("results/bakeoff.json", "w"), indent=2)
+json.dump(rows, open(HERE / "results/bakeoff.json", "w"), indent=2)
 
 t = Table(title=f"Same AWS audit, {len(CHECKS)} known findings", header_style="bold #23d18b")
 for c in ("model", "found", "time", "code runs (failed)", "tokens in/out", "cost"):

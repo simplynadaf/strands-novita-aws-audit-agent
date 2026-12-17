@@ -57,11 +57,11 @@ What is in the repo:
 | `auditor/sandbox.py` | Novita sandbox per session: AWS only egress, private ports, 15 min timeout, killed on exit |
 | `auditor/aws_creds.py` | Creates a read only role once, mints 15 minute STS credentials with a session policy |
 | `auditor/pricing.py` | Reads live per model prices from Novita's `/models` endpoint, so cost lines are never hardcoded |
-| `build_template.py` | Builds the sandbox template (Python 3.12 + boto3) from code, no Dockerfile |
+| `tools/build_template.py` | Builds the sandbox template (Python 3.12 + boto3) from code, no Dockerfile |
 | `audit.py` | The CLI: `--task audit`, `--task exfil`, or your own question, `--model` to switch models |
-| `bakeoff.py`, `show_bakeoff.py` | Same audit across five models, scored against `eval/expected.json` |
-| `smoke_test.py` | Checks: model replies, boto3 works in the sandbox, non AWS hosts are blocked |
-| `novita_spend.py` | What you spent on Novita since a date, from the billing API (LLM + sandbox) |
+| `eval/bakeoff.py`, `eval/show_bakeoff.py` | Same audit across five models, scored against `eval/expected.json` |
+| `tools/smoke_test.py` | Checks: model replies, boto3 works in the sandbox, non AWS hosts are blocked |
+| `tools/novita_spend.py` | What you spent on Novita since a date, from the billing API (LLM + sandbox) |
 | `scripts/teardown.sh` | Kills sandboxes, deletes the template and the IAM role |
 
 ---
@@ -145,14 +145,14 @@ cp .env.example .env    # paste NOVITA_API_KEY
 **2. Check the model answers**
 
 ```bash
-python smoke_test.py llm
+python tools/smoke_test.py llm
 # zai-org/glm-5.2 | Hello | CompletionUsage(completion_tokens=50, prompt_tokens=19, ...)
 ```
 
 **3. Build the sandbox template (once, about 30 s)**
 
 ```bash
-python build_template.py
+python tools/build_template.py
 # ... Build finished, took 26s
 # template ready: BuildInfo(template_id='...', alias='aws-audit-py', ...)
 ```
@@ -160,7 +160,7 @@ python build_template.py
 **4. Poke the sandbox** (this also creates the read only IAM role on first run)
 
 ```bash
-python smoke_test.py sandbox
+python tools/smoke_test.py sandbox
 #   ✔ allowed  boto3 installed  1.45.2
 #   ✔ allowed  AWS identity     arn:aws:sts::<account>:assumed-role/novita-sandbox-audit-readonly/...
 #   ✘ blocked  example.com      curl: (35) TLS connect error ...
@@ -186,24 +186,32 @@ bash scripts/teardown.sh     # sandboxes, template, IAM role
 
 ```
 .
-├── audit.py              # CLI
-├── bakeoff.py            # five models, same task
-├── show_bakeoff.py       # prints results/bakeoff.json
-├── build_template.py     # sandbox template from code
-├── smoke_test.py         # llm | sandbox checks
-├── auditor/
-│   ├── agent.py          # Strands agent + system prompt
-│   ├── sandbox.py        # run_python tool, sandbox lifecycle
-│   ├── aws_creds.py      # IAM role + 15 min STS session
-│   ├── pricing.py        # live model prices from Novita
-│   ├── privacy.py        # on-screen masking for recordings
-│   ├── ui.py             # terminal panels
-│   └── config.py
-├── eval/expected.example.json
-├── results/bakeoff.json  # the runs behind the numbers in this README
-├── scripts/teardown.sh
-└── docs/                 # cover and banner source
+├── audit.py                    # the CLI: run an audit (the only script at the root)
+├── auditor/                    # the agent package
+│   ├── agent.py                #   Strands agent + system prompt
+│   ├── sandbox.py              #   run_python tool, sandbox lifecycle
+│   ├── aws_creds.py            #   IAM role + 15 min STS session
+│   ├── pricing.py              #   live model prices from Novita
+│   ├── privacy.py              #   on-screen masking for recordings
+│   ├── ui.py                   #   terminal panels
+│   └── config.py               #   settings, reads .env
+├── tools/                      # setup and checks
+│   ├── build_template.py       #   sandbox template from code (run once)
+│   ├── smoke_test.py           #   llm | sandbox checks
+│   └── novita_spend.py         #   what you spent on Novita
+├── eval/                       # the model bake-off
+│   ├── bakeoff.py              #   five models, same task
+│   ├── show_bakeoff.py         #   prints the results table
+│   ├── expected.example.json   #   copy to expected.json with your own findings
+│   └── results/bakeoff.json    #   the runs behind the numbers in this README
+├── scripts/teardown.sh         # removes sandboxes, template, IAM role
+├── docs/brand/                 # cover and banner source (HTML + Playwright)
+├── images/                     # cover, banners, live screenshots
+├── requirements.txt
+└── .env.example
 ```
+
+> In the video the helper scripts sat at the repo root (`python smoke_test.py`, `python show_bakeoff.py`). They now live in `tools/` and `eval/`; the code is the same.
 </details>
 
 ---
@@ -238,7 +246,7 @@ Same task, same account, same sandbox, five known findings (unattached EBS, idle
 | `deepseek/deepseek-v4-pro` | 2 | 5.0 / 5 | 111 s | 1.5 | $0.0369 |
 | `moonshotai/kimi-k3.1-pro` | 1 | 5.0 / 5 | 766 s | 11.0 | $0.3268 |
 
-Small samples, so read it as a direction, not a ranking. Kimi K3.1 Pro needs `temperature=1`; its second run was stopped by the 15 minute timeout. Raw rows: [`results/bakeoff.json`](results/bakeoff.json).
+Small samples, so read it as a direction, not a ranking. Kimi K3.1 Pro needs `temperature=1`; its second run was stopped by the 15 minute timeout. Raw rows: [`eval/results/bakeoff.json`](eval/results/bakeoff.json). Re-run with `python eval/bakeoff.py --runs 2` (copy `eval/expected.example.json` to `eval/expected.json` and fill in your own planted resources first), print with `python eval/show_bakeoff.py`.
 
 ---
 

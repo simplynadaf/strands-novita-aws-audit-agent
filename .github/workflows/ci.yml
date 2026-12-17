@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Python compiles
-        run: python -m compileall -q auditor *.py docs/render.py
+        run: python -m compileall -q audit.py auditor tools eval docs/brand
 
       - name: Shell scripts parse
         run: for f in scripts/*.sh; do bash -n "$f" && echo "ok $f"; done
@@ -36,7 +36,7 @@ jobs:
         run: shellcheck -S error scripts/*.sh
 
       - name: JSON files are valid
-        run: for f in results/*.json eval/*.json; do jq empty "$f" && echo "ok $f"; done
+        run: for f in eval/results/*.json eval/*.json; do jq empty "$f" && echo "ok $f"; done
 
       - name: No secrets, Novita keys or account IDs committed
         run: |
