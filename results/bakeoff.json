@@ -1,0 +1,214 @@
+[
+  {
+    "model": "zai-org/glm-5.2",
+    "run": 1,
+    "seconds": 53.0,
+    "score": 5,
+    "found": [
+      "unattached EBS",
+      "unused EIP",
+      "account BPA off",
+      "public website bucket",
+      "waste \u2248 $4.29/mo"
+    ],
+    "tool_runs": 2,
+    "failed_runs": 0,
+    "usage": {
+      "inputTokens": 7076,
+      "outputTokens": 4608,
+      "totalTokens": 11684,
+      "cacheReadInputTokens": 3584,
+      "cacheWriteInputTokens": 0
+    },
+    "llm_usd": 0.0261,
+    "sandbox_usd": 0.000928,
+    "error": ""
+  },
+  {
+    "model": "zai-org/glm-5.2",
+    "run": 2,
+    "seconds": 60.3,
+    "score": 5,
+    "found": [
+      "unattached EBS",
+      "unused EIP",
+      "account BPA off",
+      "public website bucket",
+      "waste \u2248 $4.29/mo"
+    ],
+    "tool_runs": 2,
+    "failed_runs": 1,
+    "usage": {
+      "inputTokens": 7775,
+      "outputTokens": 5339,
+      "totalTokens": 13114,
+      "cacheReadInputTokens": 2304,
+      "cacheWriteInputTokens": 0
+    },
+    "llm_usd": 0.03175,
+    "sandbox_usd": 0.001279,
+    "error": ""
+  },
+  {
+    "model": "deepseek/deepseek-v4-pro",
+    "run": 1,
+    "seconds": 112.2,
+    "score": 5,
+    "found": [
+      "unattached EBS",
+      "unused EIP",
+      "account BPA off",
+      "public website bucket",
+      "waste \u2248 $4.29/mo"
+    ],
+    "tool_runs": 2,
+    "failed_runs": 1,
+    "usage": {
+      "inputTokens": 11682,
+      "outputTokens": 8527,
+      "totalTokens": 20209,
+      "cacheReadInputTokens": 4864,
+      "cacheWriteInputTokens": 0
+    },
+    "llm_usd": 0.03885,
+    "sandbox_usd": 0.001165,
+    "error": ""
+  },
+  {
+    "model": "deepseek/deepseek-v4-pro",
+    "run": 2,
+    "seconds": 110.0,
+    "score": 5,
+    "found": [
+      "unattached EBS",
+      "unused EIP",
+      "account BPA off",
+      "public website bucket",
+      "waste \u2248 $4.29/mo"
+    ],
+    "tool_runs": 1,
+    "failed_runs": 0,
+    "usage": {
+      "inputTokens": 4996,
+      "outputTokens": 7835,
+      "totalTokens": 12831,
+      "cacheReadInputTokens": 0,
+      "cacheWriteInputTokens": 0
+    },
+    "llm_usd": 0.03307,
+    "sandbox_usd": 0.0008,
+    "error": ""
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "run": 1,
+    "seconds": 38.8,
+    "score": 5,
+    "found": [
+      "unattached EBS",
+      "unused EIP",
+      "account BPA off",
+      "public website bucket",
+      "waste \u2248 $4.29/mo"
+    ],
+    "tool_runs": 3,
+    "failed_runs": 0,
+    "usage": {
+      "inputTokens": 10719,
+      "outputTokens": 4419,
+      "totalTokens": 15138,
+      "cacheReadInputTokens": 4480,
+      "cacheWriteInputTokens": 0
+    },
+    "llm_usd": 0.0072,
+    "sandbox_usd": 0.000784,
+    "error": ""
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "run": 2,
+    "seconds": 96.4,
+    "score": 5,
+    "found": [
+      "unattached EBS",
+      "unused EIP",
+      "account BPA off",
+      "public website bucket",
+      "waste \u2248 $4.29/mo"
+    ],
+    "tool_runs": 9,
+    "failed_runs": 1,
+    "usage": {
+      "inputTokens": 72054,
+      "outputTokens": 8807,
+      "totalTokens": 80861,
+      "cacheReadInputTokens": 60928,
+      "cacheWriteInputTokens": 0
+    },
+    "llm_usd": 0.01427,
+    "sandbox_usd": 0.002418,
+    "error": ""
+  },
+  {
+    "model": "qwen/qwen4-35b-a3b",
+    "run": 1,
+    "seconds": 59.0,
+    "score": 5,
+    "found": [
+      "unattached EBS",
+      "unused EIP",
+      "account BPA off",
+      "public website bucket",
+      "waste \u2248 $4.29/mo"
+    ],
+    "tool_runs": 4,
+    "failed_runs": 2,
+    "usage": {
+      "inputTokens": 15009,
+      "outputTokens": 4491,
+      "totalTokens": 19500,
+      "cacheReadInputTokens": 9216,
+      "cacheWriteInputTokens": 0
+    },
+    "llm_usd": 0.00204,
+    "sandbox_usd": 0.000885,
+    "error": ""
+  },
+  {
+    "model": "qwen/qwen4-35b-a3b",
+    "run": 2,
+    "seconds": 56.9,
+    "score": 3,
+    "found": [
+      "unattached EBS",
+      "account BPA off",
+      "public website bucket"
+    ],
+    "tool_runs": 5,
+    "failed_runs": 1,
+    "usage": {
+      "inputTokens": 18922,
+      "outputTokens": 3749,
+      "totalTokens": 22671,
+      "cacheReadInputTokens": 13568,
+      "cacheWriteInputTokens": 0
+    },
+    "llm_usd": 0.00185,
+    "sandbox_usd": 0.001146,
+    "error": ""
+  },
+  {
+    "model": "moonshotai/kimi-k3.1-pro",
+    "run": 1,
+    "seconds": 765.9,
+    "score": 5,
+    "found": [],
+    "tool_runs": 11,
+    "failed_runs": null,
+    "usage": {},
+    "llm_usd": 0.30692,
+    "sandbox_usd": 0.019913,
+    "error": "",
+    "note": "temperature=1 required; run 2 stopped by 15 min timeout"
+  }
+]
